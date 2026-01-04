@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
+  <title>Eldrish Electron UI</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    body {
+      overflow-y: auto;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-xl);
+    }
+    
+    .demo-section {
+      margin-bottom: var(--space-2xl);
+    }
+    
+    .demo-section h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: var(--space-lg);
+      color: var(--neutral-800);
+    }
+    
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-lg);
+    }
+    
+    .demo-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    
+    .hero {
+      text-align: center;
+      padding: var(--space-2xl) 0;
+      margin-bottom: var(--space-2xl);
+    }
+    
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: var(--space-md);
+      background: linear-gradient(135deg, var(--ac-sky) 0%, var(--ac-lavender) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero p {
+      font-size: 18px;
+      color: var(--neutral-600);
+      margin-bottom: var(--space-xl);
+    }
+  </style>
+</head>
+<body>
+  <!-- Window Titlebar -->
+  <div class="window-titlebar">
+    <div class="window-title">Eldrish Electron UI</div>
+  </div>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1>🍃 Eldrish Electron UI</h1>
+      <p>How does this look</p>
+      <div class="demo-buttons">
+        <button class="btn btn-primary">Get Started</button>
+        <button class="btn btn-secondary">Learn More</button>
+        <button class="btn btn-outline">Documentation</button>
+      </div>
+      <div style="margin-top: var(--space-lg); font-size: 12px; color: var(--neutral-500); font-family: var(--font-mono);">
+        Chrome: <span id="chrome-version"></span> • Node: <span id="node-version"></span> • Electron: <span id="electron-version"></span>
+      </div>
+    </div>
+
+    <!-- Buttons Section -->
+    <div class="demo-section">
+      <h2>🎨 Buttons</h2>
+      <div class="demo-buttons">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-success">Success</button>
+        <button class="btn btn-danger">Danger</button>
+        <button class="btn btn-warning">Warning</button>
+        <button class="btn btn-info">Info</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-outline">Outline</button>
+      </div>
+      <div class="demo-buttons" style="margin-top: var(--space-md);">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Regular</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn btn-icon btn-primary">🌟</button>
+        <button class="btn btn-primary" disabled>Disabled</button>
+      </div>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="demo-section">
+      <h2>🎴 Cards</h2>
+      <div class="demo-grid">
+        <div class="card card-sky">
+          <div class="card-header">Sky Card</div>
+          <div class="card-body">
+            This is a sky-themed card with a beautiful gradient background inspired by Animal Crossing's sky.
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary btn-sm">Action</button>
+            <button class="btn btn-ghost btn-sm">Cancel</button>
+          </div>
+        </div>
+
+        <div class="card card-peach">
+          <div class="card-header">Peach Card</div>
+          <div class="card-body">
+            A warm and friendly peach-colored card perfect for notifications and highlights.
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-secondary btn-sm">Learn More</button>
+          </div>
+        </div>
+
+        <div class="card card-mint">
+          <div class="card-header">Mint Card</div>
+          <div class="card-body">
+            Fresh mint green card reminiscent of ACNH's grass and nature elements.
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-success btn-sm">Continue</button>
+          </div>
+        </div>
+
+        <div class="card card-lavender">
+          <div class="card-header">Lavender Card</div>
+          <div class="card-body">
+            Soft lavender card with a dreamy, calming aesthetic perfect for special content.
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-info btn-sm">View Details</button>
+          </div>
+        </div>
+
+        <div class="card card-sand">
+          <div class="card-header">Sand Card</div>
+          <div class="card-body">
+            Beach-inspired sand card with warm, neutral tones for a cozy feel.
+          </div>
+        </div>
+
+        <div class="card card-rose">
+          <div class="card-header">Rose Card</div>
+          <div class="card-body">
+            Sweet rose-tinted card for romantic or playful content sections.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="demo-section">
+      <h2>📊 Statistics</h2>
+      <div class="demo-grid">
+        <div class="card stat-card card-sky">
+          <div class="stat-value">2,547</div>
+          <div class="stat-label">Total Users</div>
+        </div>
+        <div class="card stat-card card-peach">
+          <div class="stat-value">98.5%</div>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+        <div class="card stat-card card-mint">
+          <div class="stat-value">1,234</div>
+          <div class="stat-label">Components</div>
+        </div>
+        <div class="card stat-card card-lavender">
+          <div class="stat-value">24/7</div>
+          <div class="stat-label">Support</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile & Avatars -->
+    <div class="demo-section">
+      <h2>👤 Profiles & Avatars</h2>
+      <div class="demo-grid">
+        <div class="profile-card">
+          <div class="avatar avatar-lg avatar-placeholder" style="background: var(--ac-sky);">
+            IS
+          </div>
+          <div class="profile-info">
+            <div class="profile-name">Isabelle</div>
+            <div class="profile-subtitle">Town Representative</div>
+          </div>
+          <button class="btn btn-primary btn-sm">Follow</button>
+        </div>
+
+        <div class="profile-card">
+          <div class="avatar avatar-lg avatar-placeholder" style="background: var(--ac-peach);">
+            TN
+          </div>
+          <div class="profile-info">
+            <div class="profile-name">Tom Nook</div>
+            <div class="profile-subtitle">Island Developer</div>
+          </div>
+          <button class="btn btn-secondary btn-sm">Message</button>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-lg); display: flex; gap: var(--space-md); align-items: center;">
+        <div class="avatar avatar-sm avatar-placeholder" style="background: var(--ac-grass);">A</div>
+        <div class="avatar avatar-md avatar-placeholder" style="background: var(--ac-mint);">B</div>
+        <div class="avatar avatar-lg avatar-placeholder" style="background: var(--ac-lavender);">C</div>
+        <div class="avatar avatar-xl avatar-placeholder" style="background: var(--ac-rose);">D</div>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div class="demo-section">
+      <h2>🏷️ Badges</h2>
+      <div style="display: flex; gap: var(--space-md); flex-wrap: wrap;">
+        <span class="badge badge-sky">Sky</span>
+        <span class="badge badge-peach">Peach</span>
+        <span class="badge badge-grass">Grass</span>
+        <span class="badge badge-lavender">Lavender</span>
+        <span class="badge badge-mint">Mint</span>
+        <span class="badge badge-rose">Rose</span>
+      </div>
+    </div>
+
+    <!-- Forms -->
+    <div class="demo-section">
+      <h2>📝 Forms</h2>
+      <div class="demo-grid">
+        <div class="card">
+          <div class="card-header">Contact Form</div>
+          <form>
+            <div class="form-group">
+              <div class="input-group">
+                <label class="input-label">Name</label>
+                <input type="text" class="input" placeholder="Enter your name">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="input-group">
+                <label class="input-label">Email</label>
+                <input type="email" class="input" placeholder="your@email.com">
+                <span class="input-hint">We'll never share your email</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="input-group">
+                <label class="input-label">Message</label>
+                <textarea class="input" placeholder="Your message here..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-group">
+                <input type="checkbox">
+                <span>Subscribe to newsletter</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">Preferences</div>
+          <form>
+            <div class="form-group">
+              <div class="input-group">
+                <label class="input-label">Theme</label>
+                <select class="input">
+                  <option>Light Mode</option>
+                  <option>Dark Mode</option>
+                  <option>Auto</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="input-label">Notifications</label>
+              <label class="radio-group">
+                <input type="radio" name="notifications" checked>
+                <span>All notifications</span>
+              </label>
+              <label class="radio-group">
+                <input type="radio" name="notifications">
+                <span>Important only</span>
+              </label>
+              <label class="radio-group">
+                <input type="radio" name="notifications">
+                <span>None</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-success btn-block">Save Settings</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Poll Component -->
+    <div class="demo-section">
+      <h2>📊 Poll Component</h2>
+      <div style="max-width: 600px;">
+        <div class="poll">
+          <div class="poll-question">What's your favorite Animal Crossing feature?</div>
+          
+          <div class="poll-option">
+            <input type="radio" name="poll" id="poll1">
+            <label for="poll1" class="poll-option-label">
+              <div class="poll-results-bar" style="width: 45%"></div>
+              <div class="poll-radio"></div>
+              <div class="poll-option-text">Island Designing</div>
+              <div class="poll-option-percentage">45%</div>
+            </label>
+          </div>
+
+          <div class="poll-option">
+            <input type="radio" name="poll" id="poll2">
+            <label for="poll2" class="poll-option-label">
+              <div class="poll-results-bar" style="width: 30%"></div>
+              <div class="poll-radio"></div>
+              <div class="poll-option-text">Collecting Items</div>
+              <div class="poll-option-percentage">30%</div>
+            </label>
+          </div>
+
+          <div class="poll-option">
+            <input type="radio" name="poll" id="poll3">
+            <label for="poll3" class="poll-option-label">
+              <div class="poll-results-bar" style="width: 15%"></div>
+              <div class="poll-radio"></div>
+              <div class="poll-option-text">Villager Interactions</div>
+              <div class="poll-option-percentage">15%</div>
+            </label>
+          </div>
+
+          <div class="poll-option">
+            <input type="radio" name="poll" id="poll4">
+            <label for="poll4" class="poll-option-label">
+              <div class="poll-results-bar" style="width: 10%"></div>
+              <div class="poll-radio"></div>
+              <div class="poll-option-text">Fishing & Bug Catching</div>
+              <div class="poll-option-percentage">10%</div>
+            </label>
+          </div>
+
+          <div class="poll-footer">
+            <span>1,234 votes</span>
+            <span>Ends in 2 days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; padding: var(--space-2xl) 0; color: var(--neutral-500); font-size: 14px;">
+      <p>Built with Electron, TypeScript, and lots of 🍃</p>
+      <p style="margin-top: var(--space-sm);">Eldrish Electron UI</p>
+    </div>
+  </div>
+  
+  <script src="dist/renderer.js"></script>
+</body>
+</html>
