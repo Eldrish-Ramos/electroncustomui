@@ -17,6 +17,191 @@
       padding: var(--space-xl);
     }
     
+    /* Kebab Menu Styles */
+    .kebab-menu {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .kebab-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: var(--space-sm);
+      border-radius: var(--radius-md);
+      transition: background var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+    
+    .kebab-btn:hover {
+      background: rgba(125, 207, 234, 0.15);
+    }
+    
+    .kebab-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--text-secondary);
+      border-radius: 50%;
+    }
+    
+    .kebab-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: var(--space-xs);
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      min-width: 180px;
+      padding: var(--space-sm);
+      display: none;
+      z-index: 100;
+      border: 1px solid var(--neutral-200);
+    }
+    
+    .kebab-dropdown.active {
+      display: block;
+      animation: slideIn var(--transition-base);
+    }
+    
+    .kebab-item {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    
+    .kebab-item:hover {
+      background: rgba(125, 207, 234, 0.15);
+      color: var(--text-primary);
+    }
+    
+    .kebab-divider {
+      height: 1px;
+      background: var(--neutral-200);
+      margin: var(--space-xs) 0;
+    }
+    
+    .sidebar-demo {
+      display: flex;
+      gap: 0;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      height: 500px;
+    }
+    
+    .sidebar-demo-content {
+      flex: 1;
+      padding: var(--space-lg);
+      overflow-y: auto;
+    }
+    
+    /* Theme Switcher Styles */
+    .theme-switcher {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      z-index: 1000;
+    }
+    
+    .theme-toggle-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      transition: all var(--transition-base);
+    }
+    
+    .theme-toggle-btn:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-xl);
+    }
+    
+    .theme-menu {
+      position: absolute;
+      bottom: 70px;
+      right: 0;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      padding: var(--space-md);
+      min-width: 200px;
+      display: none;
+      border: 1px solid var(--border-color);
+    }
+    
+    .theme-menu.active {
+      display: block;
+      animation: slideUp var(--transition-base);
+    }
+    
+    .theme-menu-header {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      color: var(--text-primary);
+      padding: 0 var(--space-sm);
+    }
+    
+    .theme-option {
+      padding: var(--space-md);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-xs);
+    }
+    
+    .theme-option:hover {
+      background: rgba(125, 207, 234, 0.15);
+      transform: translateX(2px);
+    }
+    
+    .theme-option.active {
+      background: var(--primary);
+      font-weight: 600;
+    }
+    
+    .theme-preview {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      display: flex;
+      gap: 2px;
+      padding: 6px;
+      border: 2px solid var(--border-color);
+    }
+    
+    .theme-preview-col {
+      flex: 1;
+      border-radius: 2px;
+    }
+    
+    .theme-option-label {
+      flex: 1;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+    
     .demo-section {
       margin-bottom: var(--space-2xl);
     }
@@ -370,6 +555,165 @@
       </div>
     </div>
 
+    <!-- Sidebar Section -->
+    <div class="demo-section">
+      <h2>📱 Sidebar Navigation</h2>
+      <div class="sidebar-demo">
+        <div class="sidebar">
+          <div class="profile-card" style="margin-bottom: var(--space-lg); box-shadow: none; border: 1px solid var(--neutral-200);">
+            <div class="avatar avatar-md avatar-placeholder" style="background: var(--ac-sky);">
+              EU
+            </div>
+            <div class="profile-info">
+              <div class="profile-name">User</div>
+              <div class="profile-subtitle">Admin</div>
+            </div>
+          </div>
+          
+          <a href="#" class="nav-item active">
+            <span>🏠</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="nav-item">
+            <span>📊</span>
+            <span>Analytics</span>
+          </a>
+          <a href="#" class="nav-item">
+            <span>📁</span>
+            <span>Projects</span>
+          </a>
+          <a href="#" class="nav-item">
+            <span>👥</span>
+            <span>Team</span>
+          </a>
+          <a href="#" class="nav-item">
+            <span>⚙️</span>
+            <span>Settings</span>
+          </a>
+          
+          <div style="margin-top: auto; padding-top: var(--space-lg);">
+            <a href="#" class="nav-item">
+              <span>❓</span>
+              <span>Help</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span>🚪</span>
+              <span>Logout</span>
+            </a>
+          </div>
+        </div>
+        
+        <div class="sidebar-demo-content">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+            <h3 style="font-size: 24px; font-weight: 700; color: var(--neutral-800);">Dashboard</h3>
+          </div>
+          
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="card card-sky">
+              <div class="card-header">Welcome Back!</div>
+              <div class="card-body">This is your main content area. The sidebar navigation provides easy access to all sections of your app.</div>
+            </div>
+            
+            <div class="card">
+              <div class="card-header">Recent Activity</div>
+              <div class="card-body">
+                <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+                  <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <div class="avatar avatar-sm avatar-placeholder" style="background: var(--ac-peach);">A</div>
+                    <div style="flex: 1;">
+                      <div style="font-weight: 600; color: var(--neutral-800);">Project Updated</div>
+                      <div style="font-size: 13px; color: var(--neutral-500);">2 minutes ago</div>
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: var(--space-md);">
+                    <div class="avatar avatar-sm avatar-placeholder" style="background: var(--ac-mint);">B</div>
+                    <div style="flex: 1;">
+                      <div style="font-weight: 600; color: var(--neutral-800);">New Comment</div>
+                      <div style="font-size: 13px; color: var(--neutral-500);">15 minutes ago</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kebab Menu Section -->
+    <div class="demo-section">
+      <h2>⋮ Kebab Menu</h2>
+      <div class="demo-grid">
+        <div class="card">
+          <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Card with Menu</span>
+            <div class="kebab-menu">
+              <button class="kebab-btn" onclick="toggleKebab(event, 'kebab1')">
+                <div class="kebab-dot"></div>
+                <div class="kebab-dot"></div>
+                <div class="kebab-dot"></div>
+              </button>
+              <div class="kebab-dropdown" id="kebab1">
+                <div class="kebab-item">✏️ Edit</div>
+                <div class="kebab-item">📋 Duplicate</div>
+                <div class="kebab-item">📤 Share</div>
+                <div class="kebab-divider"></div>
+                <div class="kebab-item" style="color: var(--danger);">🗑️ Delete</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            Click the three dots to see the menu options.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Another Card</span>
+            <div class="kebab-menu">
+              <button class="kebab-btn" onclick="toggleKebab(event, 'kebab2')">
+                <div class="kebab-dot"></div>
+                <div class="kebab-dot"></div>
+                <div class="kebab-dot"></div>
+              </button>
+              <div class="kebab-dropdown" id="kebab2">
+                <div class="kebab-item">⚙️ Settings</div>
+                <div class="kebab-item">ℹ️ Info</div>
+                <div class="kebab-divider"></div>
+                <div class="kebab-item">👁️ View Details</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            Each kebab menu can have different options based on the context.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Profile Options</span>
+            <div class="kebab-menu">
+              <button class="kebab-btn" onclick="toggleKebab(event, 'kebab3')">
+                <div class="kebab-dot"></div>
+                <div class="kebab-dot"></div>
+                <div class="kebab-dot"></div>
+              </button>
+              <div class="kebab-dropdown" id="kebab3">
+                <div class="kebab-item">👤 Edit Profile</div>
+                <div class="kebab-item">🔔 Notifications</div>
+                <div class="kebab-item">🔒 Privacy</div>
+                <div class="kebab-divider"></div>
+                <div class="kebab-item">📧 Contact Support</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            Perfect for user profile actions and settings.
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Footer -->
     <div style="text-align: center; padding: var(--space-2xl) 0; color: var(--neutral-500); font-size: 14px;">
       <p>Built with Electron, TypeScript, and lots of 🍃</p>
@@ -377,6 +721,156 @@
     </div>
   </div>
   
+  <!-- Theme Switcher -->
+  <div class="theme-switcher">
+    <button class="theme-toggle-btn" onclick="toggleThemeMenu()">
+      🎨
+    </button>
+    <div class="theme-menu" id="themeMenu">
+      <div class="theme-menu-header">Choose Theme</div>
+      
+      <div class="theme-option active" data-theme="default" onclick="setTheme('default')">
+        <div class="theme-preview" style="background: #FFFBF0;">
+          <div class="theme-preview-col" style="background: #7DCFEA;"></div>
+          <div class="theme-preview-col" style="background: #FFB69E;"></div>
+          <div class="theme-preview-col" style="background: #6FD195;"></div>
+        </div>
+        <div class="theme-option-label">Default</div>
+      </div>
+      
+      <div class="theme-option" data-theme="dark" onclick="setTheme('dark')">
+        <div class="theme-preview" style="background: #1A1A1A;">
+          <div class="theme-preview-col" style="background: #4A9EC7;"></div>
+          <div class="theme-preview-col" style="background: #D89A82;"></div>
+          <div class="theme-preview-col" style="background: #4FA572;"></div>
+        </div>
+        <div class="theme-option-label">Dark Mode</div>
+      </div>
+      
+      <div class="theme-option" data-theme="forest" onclick="setTheme('forest')">
+        <div class="theme-preview" style="background: #F0F4EF;">
+          <div class="theme-preview-col" style="background: #52796F;"></div>
+          <div class="theme-preview-col" style="background: #A4B494;"></div>
+          <div class="theme-preview-col" style="background: #6B9B7D;"></div>
+        </div>
+        <div class="theme-option-label">Forest Green</div>
+      </div>
+      
+      <div class="theme-option" data-theme="pink" onclick="setTheme('pink')">
+        <div class="theme-preview" style="background: #FFF5F7;">
+          <div class="theme-preview-col" style="background: #FFB3C6;"></div>
+          <div class="theme-preview-col" style="background: #E8C1E8;"></div>
+          <div class="theme-preview-col" style="background: #D4A5B8;"></div>
+        </div>
+        <div class="theme-option-label">Pink Pastel</div>
+      </div>
+      
+      <div class="theme-option" data-theme="ocean" onclick="setTheme('ocean')">
+        <div class="theme-preview" style="background: #EFF6FC;">
+          <div class="theme-preview-col" style="background: #5BA3D0;"></div>
+          <div class="theme-preview-col" style="background: #7EA8C4;"></div>
+          <div class="theme-preview-col" style="background: #5B9FB8;"></div>
+        </div>
+        <div class="theme-option-label">Ocean Blue</div>
+      </div>
+      
+      <div class="theme-option" data-theme="sunset" onclick="setTheme('sunset')">
+        <div class="theme-preview" style="background: #FFF8F0;">
+          <div class="theme-preview-col" style="background: #FFB088;"></div>
+          <div class="theme-preview-col" style="background: #FFAD91;"></div>
+          <div class="theme-preview-col" style="background: #FF9A76;"></div>
+        </div>
+        <div class="theme-option-label">Sunset</div>
+      </div>
+      
+      <div class="theme-option" data-theme="monochrome" onclick="setTheme('monochrome')">
+        <div class="theme-preview" style="background: #FAFAFA;">
+          <div class="theme-preview-col" style="background: #6F6F6F;"></div>
+          <div class="theme-preview-col" style="background: #9A9A9A;"></div>
+          <div class="theme-preview-col" style="background: #7F7F7F;"></div>
+        </div>
+        <div class="theme-option-label">Monochrome</div>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Theme switching functionality
+    function setTheme(theme) {
+      if (theme === 'default') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', theme);
+      }
+      
+      // Save to localStorage
+      localStorage.setItem('selectedTheme', theme);
+      
+      // Update active state
+      document.querySelectorAll('.theme-option').forEach(option => {
+        option.classList.remove('active');
+        if (option.getAttribute('data-theme') === theme) {
+          option.classList.add('active');
+        }
+      });
+      
+      // Close menu
+      document.getElementById('themeMenu').classList.remove('active');
+    }
+    
+    function toggleThemeMenu() {
+      const menu = document.getElementById('themeMenu');
+      menu.classList.toggle('active');
+    }
+    
+    // Load saved theme on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem('selectedTheme') || 'default';
+      setTheme(savedTheme);
+    });
+    
+    // Close theme menu when clicking outside
+    document.addEventListener('click', (e) => {
+      const themeSwitcher = document.querySelector('.theme-switcher');
+      const themeMenu = document.getElementById('themeMenu');
+      if (themeSwitcher && !themeSwitcher.contains(e.target)) {
+        themeMenu.classList.remove('active');
+      }
+    });
+    
+    // Kebab menu functionality
+    function toggleKebab(event, menuId) {
+      event.stopPropagation();
+      const menu = document.getElementById(menuId);
+      const allMenus = document.querySelectorAll('.kebab-dropdown');
+      
+      // Close all other menus
+      allMenus.forEach(m => {
+        if (m.id !== menuId) {
+          m.classList.remove('active');
+        }
+      });
+      
+      // Toggle current menu
+      menu.classList.toggle('active');
+    }
+    
+    // Close kebab menus when clicking outside
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.kebab-dropdown').forEach(menu => {
+        menu.classList.remove('active');
+      });
+    });
+    
+    // Handle kebab item clicks
+    document.querySelectorAll('.kebab-item').forEach(item => {
+      item.addEventListener('click', (e) => {
+        console.log('Clicked:', e.target.textContent);
+        // Close the menu after selection
+        e.target.closest('.kebab-dropdown').classList.remove('active');
+      });
+    });
+  </script>
   <script src="dist/renderer.js"></script>
 </body>
 </html>

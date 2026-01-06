@@ -1,0 +1,38 @@
+{
+  "name": "eldrish-electron-ui",
+  "version": "1.0.0",
+  "description": "A modern, customizable UI framework with multiple color themes for Electron applications",
+  "main": "eldrish-ui.js",
+  "style": "eldrish-ui.css",
+  "files": [
+    "*.css",
+    "*.js",
+    "styles/"
+  ],
+  "keywords": [
+    "ui",
+    "framework",
+    "electron",
+    "themes",
+    "components",
+    "css",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eldri/electroncustomui.git",
+    "directory": "src/ui-framework"
+  },
+  "exports": {
+    ".": {
+      "import": "./eldrish-ui.js",
+      "default": "./eldrish-ui.js"
+    },
+    "./css": "./eldrish-ui.css",
+    "./themes": "./styles/themes.css",
+    "./components": "./styles/components.css",
+    "./utilities": "./styles/utilities.css"
+  }
+}
